@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
+  <title>WireDesk</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0b0e16;
+      color: #f5f7ff;
+      font:
+        15px "Segoe UI",
+        Arial,
+        sans-serif;
+      --mint: #63ebcc;
+      --edge: #283143;
+      --muted: #a2adc4;
+      color-scheme: dark;
+    }
+    aside {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 210px;
+      padding: 35px 17px;
+      background: #10141e;
+      border-right: 1px solid #22293a;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.7px;
+      gap: 11px;
+      margin: 0 10px 49px;
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: middle;
+    }
+    .logo svg {
+      color: var(--mint);
+      width: 32px;
+      height: 32px;
+      stroke-width: 2.6;
+    }
+    main {
+      margin-left: 210px;
+      padding: 37px 5%;
+      max-width: 1340px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: -0.9px;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.45px;
+    }
+    h3 {
+      font-size: 17px;
+    }
+    p,
+    small,
+    label {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    small {
+      font-size: 13px;
+    }
+    p {
+      margin-top: 7px;
+    }
+    b {
+      font-weight: 600;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      border: 1px solid var(--edge);
+      background: #191f2e;
+      border-radius: 10px;
+      padding: 11px 15px;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-weight: 550;
+      transition: 0.18s;
+    }
+    button:hover {
+      background: #28354b;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    aside button {
+      background: none;
+      border-color: transparent;
+      justify-content: flex-start;
+      padding: 14px;
+      gap: 14px;
+      color: #aab5cb;
+    }
+    .on {
+      background: #153231;
+      color: var(--mint);
+    }
+    .primary {
+      color: #082825;
+      background: var(--mint);
+      border: 0;
+    }
+    .primary:hover {
+      background: #9dfbe6;
+    }
+    .row,
+    .line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .line {
+      justify-content: space-between;
+    }
+    .card,
+    .hero {
+      background: #121824;
+      border: 1px solid var(--edge);
+      padding: 23px;
+      border-radius: 18px;
+      margin-top: 16px;
+      overflow-wrap: anywhere;
+    }
+    .hero {
+      margin: 30px 0;
+      position: relative;
+      overflow: hidden;
+      padding: 38px;
+      background: linear-gradient(115deg, #161f30, #102830);
+      min-height: 265px;
+    }
+    canvas {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 54%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .hero > div {
+      position: relative;
+      max-width: 56%;
+    }
+    .hero h1 {
+      margin-top: 17px;
+      font-size: 32px;
+    }
+    .hero button {
+      margin-top: 27px;
+    }
+    .tag,
+    em {
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      color: var(--mint);
+      font-style: normal;
+      font-weight: 650;
+      text-transform: uppercase;
+    }
+    em {
+      display: inline-block;
+      background: #163331;
+      border-radius: 7px;
+      padding: 6px 9px;
+      letter-spacing: 0.5px;
+    }
+    .warn {
+      color: #f4be82;
+    }
+    .danger {
+      color: #ffabb2;
+    }
+    .muted {
+      color: var(--muted);
+    }
+    .foot {
+      margin-top: auto;
+      padding: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+    .stack {
+      display: grid;
+      gap: 16px;
+    }
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      background: #0b111c;
+      color: #f2f6ff;
+      outline-color: var(--mint);
+      min-width: 0;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      min-width: 0;
+    }
+    textarea {
+      font:
+        14px/1.48 Consolas,
+        monospace;
+      resize: vertical;
+      overflow-wrap: anywhere;
+    }
+    dialog {
+      background: #141b29;
+      color: inherit;
+      border: 1px solid #35435c;
+      width: min(670px, 94%);
+      border-radius: 19px;
+      padding: 26px;
+      max-height: 92vh;
+    }
+    dialog::backdrop {
+      background: #050811c9;
+      backdrop-filter: blur(5px);
+    }
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      right: 24px;
+      padding: 15px 20px;
+      background: #23384a;
+      border: 1px solid #467384;
+      border-radius: 12px;
+      max-width: 75%;
+      overflow-wrap: anywhere;
+    }
+    #err {
+      color: #ffb6ac;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #b8d2ea;
+      user-select: all;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--edge);
+      margin: 18px 0;
+    }
+    .gap {
+      margin-top: 22px;
+    }
+    .mini {
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    @media (max-width: 930px) {
+      aside {
+        width: 164px;
+        padding: 28px 8px;
+      }
+      .logo {
+        font-size: 18px;
+      }
+      main {
+        margin-left: 164px;
+        padding: 28px 3%;
+      }
+      .hero {
+        padding: 25px;
+      }
+      canvas {
+        width: 44%;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 665px) {
+      aside {
+        position: static;
+        width: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 6px;
+      }
+      .logo,
+      .foot,
+      canvas,
+      aside svg {
+        display: none;
+      }
+      aside button {
+        padding: 9px;
+        font-size: 13px;
+      }
+      main {
+        margin: 0;
+      }
+      .hero > div {
+        max-width: 100%;
+      }
+    }
+  </style>
+  <aside id="nav"></aside>
+  <main id="root"></main>
+  <dialog id="modal">
+    <div id="body" class="stack"></div>
+    <p id="err"></p>
+  </dialog>
+  <div id="toast" hidden></div>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      token = location.hash.slice(1) || history.state,
+      modal = $("modal"),
+      root = $("root");
+    history.replaceState(token, "", "/");
+    let db,
+      st,
+      tab = 0,
+      selected = 0,
+      busy = false,
+      timer,
+      serverIndex = -1;
+    const icons = [
+      "M3 11 12 3 21 11V21H15V14H9V21H3Z",
+      "M4 5H20V19H4Z M8 10H16M8 14H13",
+      "M3 4H21V10H3Z M3 14H21V20H3Z M7 7H8 M7 17H8",
+      "M12 3 21 7V12Q21 18 12 22Q3 18 3 12V7Z M8 12 11 15 16 9",
+      "M4 5 8 19 13 5 17 19 21 5",
+      "M12 5V19M5 12H19",
+      "M12 3V15M7 10 12 15 17 10 M4 16V21H20V16",
+    ];
+    const svg = (n) =>
+      '<svg viewBox="0 0 24 24"><path d="' + icons[n] + '"/></svg>';
+    const esc = (v) =>
+      String(v ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const btn = (a, t, c = "") =>
+      '<button class="' + c + '" data-a="' + a + '">' + t + "</button>";
+    const field = (k, t, v = "", type = "text") =>
+      "<label>" +
+      t +
+      '<input autocomplete="off" id="' +
+      k +
+      '" type="' +
+      type +
+      '" value="' +
+      esc(v) +
+      '"></label>';
+    const mode = (m, q = false) =>
+      '<label>Протокол<select id="Mode">' +
+      ["WG", "AWG", ...(q ? ["qWDTT"] : [])]
+        .map(
+          (x) =>
+            '<option value="' +
+            x +
+            '" ' +
+            (m == x ? "selected" : "") +
+            ">" +
+            nameOf(x) +
+            "</option>",
+        )
+        .join("") +
+      "</select></label>";
+    const nameOf = (m) =>
+      ({ WG: "WireGuard", AWG: "AmneziaWG", qWDTT: "qWDTT · API" })[m];
+    function notify(t) {
+      clearTimeout(timer);
+      $("toast").hidden = false;
+      $("toast").textContent = t;
+      timer = setTimeout(() => ($("toast").hidden = true), 6500);
+    }
+    async function api(Action, args = {}) {
+      const res = await fetch("/api", {
+        method: "POST",
+        headers: { "X-Desk": token, "Content-Type": "application/json" },
+        body: JSON.stringify({ ...args, Action }),
+      });
+      if (!res.ok) throw Error(await res.text());
+      return res.json();
+    }
+    function popup(t, s) {
+      $("err").textContent = "";
+      $("body").innerHTML =
+        '<div class="line"><h2>' +
+        esc(t) +
+        "</h2>" +
+        btn("close", "✕", "mini") +
+        "</div>" +
+        s;
+      if (!modal.open) modal.showModal();
+    }
+    function ask(t, s, accept = "Подтвердить") {
+      const d = document.createElement("dialog");
+      d.innerHTML =
+        "<h2>" +
+        esc(t) +
+        '</h2><p style="overflow-wrap:anywhere;white-space:pre-line">' +
+        esc(s) +
+        '</p><div class="line gap"><button>Отмена</button><button class="primary">' +
+        accept +
+        "</button></div>";
+      document.body.append(d);
+      return new Promise((resolve) => {
+        d.onclose = () => {
+          resolve(d.returnValue === "ok");
+          d.remove();
+        };
+        let a = d.querySelectorAll("button");
+        a[0].onclick = () => d.close();
+        a[1].onclick = () => d.close("ok");
+        d.showModal();
+      });
+    }
+    async function commit(change) {
+      let copy = structuredClone(db);
+      change(copy);
+      await api("save", { Config: JSON.stringify(copy) });
+      db = copy;
+      modal.close();
+      render();
+    }
+    const titles = ["Главная", "Профили", "Серверы", "Компоненты"];
+    function render() {
+      $("nav").innerHTML =
+        '<div class="logo">' +
+        svg(4) +
+        "WireDesk</div>" +
+        titles
+          .map((t, i) => btn("tab:" + i, svg(i) + t, i === tab ? "on" : ""))
+          .join("") +
+        '<div class="foot"><small>WireDesk · 0.2<br>Windows x64</small></div>';
+      let ps = db.profiles,
+        ss = db.servers;
+      if (!ps[selected]) selected = 0;
+      const p = ps[selected],
+        m = st.active;
+      let tools =
+        tab === 0 || tab === 1
+          ? btn("import", svg(6) + "Импорт .conf")
+          : tab === 2
+            ? btn("server", svg(5) + "Добавить VPS", "primary")
+            : btn("refresh", "Проверить");
+      let html =
+        '<div class="line"><h1>' + titles[tab] + "</h1>" + tools + "</div>";
+      if (tab === 0) {
+        html +=
+          '<section class="hero"><canvas id="art"></canvas><div><span class="tag">' +
+          (m ? "● Интерфейс активен" : "○ Туннель выключен") +
+          "</span><h1>" +
+          esc(m ? nameOf(m) : p ? p.Name : "Первое подключение") +
+          "</h1><p>" +
+          (m
+            ? "WD" + m + " · Обмен данными не проверен"
+            : p
+              ? nameOf(p.Mode) +
+                " · " +
+                (st[p.Mode]
+                  ? "Встроенный движок"
+                  : "Проверьте сборку приложения")
+              : "Загрузите файл .conf или создайте профиль для своего сервера.") +
+          "</p>" +
+          btn(
+            m ? "stop:" + m : p ? "start:" + selected : "edit",
+            m ? "Отключить" : p ? "Подключить" : "Создать профиль",
+            "primary",
+          ) +
+          "</div></section>";
+        html +=
+          '<div class="line"><h2>Профили подключения</h2>' +
+          btn("tab:1", "Все профили →", "mini") +
+          "</div>";
+      }
+      if (tab === 1)
+        html +=
+          '<div class="line gap"><p>Один профиль на устройство</p>' +
+          btn("edit", "＋ Создать", "primary") +
+          "</div>";
+      if (tab < 2) {
+        html += ps
+          .map(
+            (v, i) =>
+              '<div class="card line"><div><h3>' +
+              esc(v.Name) +
+              "</h3><p>" +
+              nameOf(v.Mode) +
+              '</p></div><div class="row">' +
+              (i === selected
+                ? "<em>Выбран</em>"
+                : btn("select:" + i, "Выбрать", "mini")) +
+              btn("edit:" + i, "Изменить", "mini") +
+              (tab
+                ? btn("export:" + i, "Экспорт", "mini") +
+                  btn("del:" + i, "Удалить", "mini danger")
+                : "") +
+              "</div></div>",
+          )
+          .join("");
+        if (!ps.length)
+          html +=
+            '<div class="card"><h3>Профилей пока нет</h3><p>Для нового устройства создайте отдельную пару ключей. Публичный ключ нужно зарегистрировать на VPS.</p></div>';
+      }
+      if (tab === 2) {
+        html += "<p>Управление существующими VPS через SSH и API qWDTT</p>";
+        html += ss
+          .map(
+            (s, i) =>
+              '<div class="card stack"><div class="line"><h2>' +
+              esc(s.Name) +
+              "</h2><em>" +
+              nameOf(s.Mode) +
+              "</em></div><small>" +
+              esc(s.Host) +
+              " · " +
+              esc(s.Mode === "qWDTT" ? "API " + s.Port : s.Interface) +
+              '</small><div class="row">' +
+              (s.Mode === "qWDTT"
+                ? btn("list:" + i, "Подписки", "primary")
+                : btn("make:" + i, "Создать конфиг", "primary") +
+                  btn("inspect:" + i, "Проверить SSH") +
+                  btn("addpeer:" + i, "Добавить пир")) +
+              btn("server:" + i, "Изменить") +
+              btn("forget:" + i, "Забыть", "danger") +
+              "</div></div>",
+          )
+          .join("");
+        if (!ss.length)
+          html +=
+            '<div class="card"><h2>Добавьте настроенный сервер</h2><p>WireGuard и AmneziaWG позволяют получить параметры интерфейса и собрать конфиг. Для qWDTT можно управлять подписками через API. Установка на VPS не выполняется.</p></div>';
+      }
+      if (tab === 3) {
+        for (let m of ["WG", "AWG"])
+          html +=
+            '<div class="card line"><div><h3>' +
+            nameOf(m) +
+            "</h3><p>" +
+            (st[m] ? "Движок встроен" : "Движок отсутствует") +
+            "</p></div>" +
+            btn("stop:" + m, "Отключить WD" + m, "mini") +
+            "</div>";
+        html +=
+          '<div class="card"><h3>Управление туннелем</h3><p>Оба движка включены в WireDesk. При подключении служба и драйвер выбранного протокола распаковываются локально. Запуск и остановка требуют подтверждения UAC. Служба остаётся активной после закрытия окна и может запускаться при загрузке Windows.</p><hr><h3>Личные данные</h3><p>Профили и токены защищены Windows DPAPI. Экспортированные .conf содержат приватный ключ. Рабочий файл службы доступен администраторам и системе до отключения.</p></div>';
+      }
+      root.innerHTML = html;
+      if ($("art")) draw();
+    }
+    function draw() {
+      const c = $("art"),
+        w = c.clientWidth,
+        h = c.clientHeight;
+      c.width = w * 2;
+      c.height = h * 2;
+      const g = c.getContext("2d");
+      g.scale(2, 2);
+      g.translate(w * 0.57, h * 0.51);
+      g.rotate(-0.43);
+      const r = Math.min(w * 0.35, h * 0.39);
+      for (let j = 0; j < 54; j++) {
+        let a = j / 53;
+        g.beginPath();
+        for (let i = 0; i <= 200; i++) {
+          let t = (i * Math.PI) / 100,
+            x = r * (1 + 0.14 * Math.cos(3 * t + a * 4)) * Math.cos(t),
+            y =
+              r * (0.26 + 0.73 * a) * Math.sin(t) +
+              r * 0.28 * Math.cos(2 * t + 3 * a);
+          g.lineTo(x, y);
+        }
+        g.strokeStyle =
+          "hsla(" + (164 + a * 55) + ",90%,68%," + (0.82 - 0.36 * a) + ")";
+        g.lineWidth = 0.85;
+        g.stroke();
+      }
+    }
+    let profileIndex,
+      editServer,
+      draft,
+      access = [],
+      entry;
+    const val = (k) => $(k).value.trim(),
+      num = (k) => Number(val(k));
+    async function edit(i, from) {
+      profileIndex = i;
+      const p = from || db.profiles[i] || {},
+        conf =
+          p.Config ||
+          "[Interface]\nPrivateKey = " +
+            (await api("keys")).private +
+            "\nAddress = 10.66.66.2/32\nDNS = 1.1.1.1\n" +
+            (p.Mode === "AWG"
+              ? "# Добавьте параметры AWG вашего сервера\n"
+              : "") +
+            "\n[Peer]\nPublicKey = " +
+            (p.Public || "") +
+            "\nEndpoint = " +
+            (p.Endpoint || "") +
+            "\nAllowedIPs = 0.0.0.0/0\nPersistentKeepalive = 25\n";
+      popup(
+        i == null ? "Новый профиль" : "Редактор профиля",
+        '<div class="grid">' +
+          field("Name", "Название", p.Name) +
+          mode(p.Mode) +
+          '</div><label>Конфигурация · содержит приватный ключ<textarea spellcheck="false" rows="12" id="Config">' +
+          esc(conf) +
+          '</textarea></label><small>Проверьте свободный адрес и маршруты. Для AmneziaWG укажите параметры сервера. Зарегистрируйте публичный ключ и адрес на VPS.</small><div class="line">' +
+          btn("check", "Показать публичный ключ") +
+          btn("saveP", "Сохранить", "primary") +
+          '</div><div id="pub"></div>',
+      );
+    }
+    function server(i) {
+      editServer = i;
+      draft = structuredClone(
+        db.servers[i] || {
+          Mode: "WG",
+          SSH: 22,
+          User: "root",
+          Port: 56002,
+          Interface: "wg0",
+        },
+      );
+      let s = draft;
+      popup(
+        "Параметры VPS",
+        '<div class="grid">' +
+          field("Name", "Название", s.Name) +
+          mode(s.Mode, true) +
+          field("Host", "IP или домен", s.Host) +
+          field("SSH", "SSH-порт", s.SSH, "number") +
+          field("User", "Пользователь SSH", s.User) +
+          field("Interface", "Интерфейс VPN", s.Interface) +
+          '</div><div class="stack" id="qfields">' +
+          field("Port", "Порт HTTPS API", s.Port, "number") +
+          field("Token", "Токен API", s.Token, "password") +
+          field("Pin", "Отпечаток сертификата · sha256/…", s.Pin) +
+          '</div><small>Пароль или ключ SSH запрашивается при подключении и не сохраняется. Для qWDTT можно получить данные API через SSH.</small><div class="line">' +
+          btn("probe", "Прочитать через SSH") +
+          btn("saveS", "Сохранить VPS", "primary") +
+          '</div><small id="report"></small>',
+      );
+      const changed = () => {
+        let q = val("Mode") === "qWDTT";
+        $("qfields").style.display = q ? "grid" : "none";
+        $("Interface").parentElement.hidden = q;
+      };
+      $("Mode").onchange = () => {
+        if (val("Mode") !== "qWDTT")
+          $("Interface").value = val("Mode") === "WG" ? "wg0" : "awg0";
+        changed();
+      };
+      changed();
+      $("Host").oninput = () => {
+        draft.Fingerprint = "";
+        $("Pin").value = $("Token").value = "";
+      };
+      $("SSH").oninput = () => (draft.Fingerprint = "");
+    }
+    function getServer() {
+      let s = { ...draft };
+      for (let k of [
+        "Name",
+        "Host",
+        "Mode",
+        "Interface",
+        "Token",
+        "Pin",
+        "User",
+      ])
+        s[k] = val(k);
+      s.SSH = num("SSH");
+      s.Port = num("Port");
+      if (!s.Host || !s.Name || !s.User || !s.SSH)
+        throw Error("Заполните название, адрес и параметры SSH");
+      if (s.Mode !== "qWDTT") s.Token = s.Pin = "";
+      return s;
+    }
+    async function ssh(s, op = "ssh") {
+      if (!s.Fingerprint) {
+        let a = await api("ssh", s);
+        if (
+          !(await ask(
+            "Сверьте отпечаток SSH",
+            s.Host +
+              "\n" +
+              a.fingerprint +
+              "\nСравните со значением в консоли VPS.",
+            "Совпадает",
+          ))
+        )
+          return;
+        s.Fingerprint = a.fingerprint;
+      }
+      let d = document.createElement("dialog");
+      d.innerHTML =
+        "<h2>SSH · " +
+        esc(s.Host) +
+        '</h2><div class="stack gap">' +
+        field("pw", "Пароль", "", "password") +
+        '<label>Или приватный ключ без парольной фразы<textarea rows="3" spellcheck="false"></textarea></label><div class="line"><button>Отмена</button><button class="primary">Подключиться</button></div></div>';
+      document.body.append(d);
+      let secret = await new Promise((resolve) => {
+        d.onclose = () => {
+          resolve(
+            d.returnValue === "ok"
+              ? d.querySelector("textarea").value.trim() || $("pw").value
+              : "",
+          );
+          d.remove();
+        };
+        let a = d.querySelectorAll("button");
+        a[0].onclick = () => d.close();
+        a[1].onclick = () => d.close("ok");
+        d.showModal();
+      });
+      if (!secret) return;
+      return await api(op, { ...s, Secret: secret });
+    }
+    function endpoint(s) {
+      return (
+        (s.Host.includes(":") ? "[" + s.Host + "]" : s.Host) + ":" + s.VPNPort
+      );
+    }
+    async function subscriptions(i) {
+      serverIndex = i;
+      let s = db.servers[i];
+      access = (await api("list", s)) || [];
+      popup(
+        "Подписки · " + s.Name,
+        '<div class="line"><small>Доступы qWDTT · ' +
+          access.length +
+          "</small>" +
+          btn("sub", "＋ Создать", "primary") +
+          "</div><small>Панель qWDTT управляет собственными доступами. Они не являются ключами WireGuard.</small>" +
+          access
+            .map(
+              (a, j) =>
+                '<div class="card"><div class="line"><h3>' +
+                esc(a.label || "Без названия") +
+                "</h3><em>" +
+                (a.is_deactivated
+                  ? "Пауза"
+                  : a.expires_at && a.expires_at * 1000 < Date.now()
+                    ? "Истёк"
+                    : "Разрешён") +
+                "</em></div><p>До " +
+                (a.expires_at
+                  ? new Date(a.expires_at * 1000).toLocaleDateString("ru")
+                  : "∞") +
+                " · Устройств " +
+                Number(a.active_devices || 0) +
+                " / " +
+                Number(a.max_devices) +
+                " · " +
+                (
+                  (Number(a.down_bytes || 0) + Number(a.up_bytes || 0)) /
+                  1048576
+                ).toFixed(1) +
+                ' МБ</p><div class="row gap">' +
+                btn("sub:" + j, "Изменить", "mini") +
+                btn(
+                  "toggle:" + j,
+                  a.is_deactivated ? "Включить" : "Приостановить",
+                  "mini",
+                ) +
+                btn("show:" + j, "Пароль", "mini") +
+                "</div></div>",
+            )
+            .join(""),
+      );
+    }
+    async function action(a, i) {
+      const p = db.profiles[i],
+        s = db.servers[i];
+      switch (a) {
+        case "close":
+          modal.close();
+          break;
+        case "tab":
+          tab = i;
+          st = await api("status");
+          render();
+          break;
+        case "refresh":
+          st = await api("status");
+          render();
+          break;
+        case "edit":
+          await edit(i);
+          break;
+        case "import": {
+          let f = document.createElement("input");
+          f.type = "file";
+          f.accept = ".conf";
+          f.onchange = async () => {
+            try {
+              let file = f.files[0];
+              if (!file) return;
+              if (file.size > 65536) throw Error("Максимальный размер 64 КБ");
+              let Config = await file.text();
+              await edit(null, {
+                Name: file.name.replace(/\.conf$/i, ""),
+                Config,
+                Mode: /^\s*(Jc|Jmin|H1|S1|I1)\s*=/im.test(Config)
+                  ? "AWG"
+                  : "WG",
+              });
+            } catch (e) {
+              notify(e.message);
+            }
+          };
+          f.click();
+          break;
+        }
+        case "saveP":
+        case "check": {
+          let v = {
+            Name: val("Name"),
+            Config: val("Config"),
+            Mode: val("Mode"),
+          };
+          let pub = await api("check", v);
+          if (a === "check") {
+            $("pub").innerHTML =
+              "<small>Публичный ключ устройства</small><pre>" +
+              esc(pub) +
+              "</pre>";
+            break;
+          }
+          if (!v.Name) throw Error("Укажите название");
+          let idx = profileIndex ?? db.profiles.length;
+          await commit((d) => (d.profiles[idx] = v));
+          selected = idx;
+          render();
+          break;
+        }
+        case "select":
+          selected = i;
+          render();
+          break;
+        case "export":
+          if (
+            await ask(
+              "Открытый файл .conf",
+              "В файле будет приватный ключ. Храните его в безопасном месте.",
+              "Экспортировать",
+            )
+          ) {
+            let path = await api("export", p);
+            popup("Файл сохранён", "<pre>" + esc(path) + "</pre>");
+          }
+          break;
+        case "del":
+        case "forget":
+          if (
+            await ask(
+              "Удалить из WireDesk?",
+              (p && a === "del" ? p : s).Name +
+                "\nДанные на VPS сохранятся. Локальные ключи могут быть потеряны.",
+              "Удалить",
+            )
+          )
+            await commit((d) =>
+              d[a === "del" ? "profiles" : "servers"].splice(i, 1),
+            );
+          break;
+        case "start":
+        case "stop":
+          if (a === "start" && !st[p.Mode])
+            throw Error("В сборке отсутствует " + nameOf(p.Mode));
+          if (
+            a === "start" &&
+            !(await ask(
+              "Запустить " + p.Name + "?",
+              "Служба продолжит работать после выхода и перезагрузки. Для остановки нажмите «Отключить».",
+              "Запустить",
+            ))
+          )
+            break;
+          await api(a, a === "start" ? p : { Mode: i });
+          st = await api("status");
+          render();
+          notify(
+            a === "stop"
+              ? "Служба удалена"
+              : "Служба запущена",
+          );
+          break;
+        case "server":
+          server(i);
+          break;
+        case "probe":
+        case "inspect": {
+          let v = a === "probe" ? getServer() : structuredClone(s),
+            data = await ssh(v);
+          if (!data) break;
+          if (v.Mode === "qWDTT") {
+            draft = v;
+            $("Pin").value = data.pin;
+            $("Token").value = data.token;
+            $("report").textContent =
+              "Токен и отпечаток получены. Сохраните VPS.";
+            break;
+          }
+          Object.assign(v, {
+            Public: data.public,
+            VPNPort: data.port,
+            Peers: data.peers,
+          });
+          if (a === "probe") {
+            draft = v;
+            $("report").textContent =
+              "Порт " + v.VPNPort + " · Публичный ключ " + v.Public;
+          } else {
+            await commit((d) => (d.servers[i] = v));
+            popup(
+              "Интерфейс " + v.Interface,
+              "<small>Адрес и публичный ключ</small><pre>" +
+                esc(endpoint(v) + "\n" + v.Public) +
+                "</pre><small>Пиры и занятые сети</small><pre>" +
+                esc(v.Peers || "Нет пиров") +
+                "</pre>",
+            );
+          }
+          break;
+        }
+        case "saveS": {
+          let v = getServer();
+          if (v.Mode === "qWDTT" && (!v.Token || !v.Pin))
+            throw Error("Заполните данные API или прочитайте их через SSH");
+          if (
+            ["Host", "Mode", "Interface", "SSH"].some((k) => draft[k] !== v[k])
+          )
+            v.Public = v.VPNPort = v.Peers = "";
+          await commit((d) => (d.servers[editServer ?? d.servers.length] = v));
+          break;
+        }
+        case "addpeer": {
+          if (!s.Public) throw Error("Сначала проверьте SSH");
+          let list = db.profiles
+            .map((v, j) =>
+              v.Mode === s.Mode && v.Config.includes(s.Public)
+                ? '<option value="' + j + '">' + esc(v.Name) + "</option>"
+                : "",
+            )
+            .join("");
+          if (!list)
+            throw Error("Сначала создайте и сохраните профиль этого сервера");
+          popup(
+            "Регистрация устройства",
+            '<label>Сохранённый профиль<select id="pick">' +
+              list +
+              "</select></label><small>Для обычных установок wg-quick или awg-quick с Python 3. Будет добавлен новый пир в файл и активный интерфейс. Не поддерживается PSK и управление сторонними панелями.</small>" +
+              btn("register:" + i, "Продолжить", "primary"),
+          );
+          break;
+        }
+        case "register": {
+          let v = db.profiles[num("pick")],
+            Label = await api("check", v),
+            Address = v.Config.match(
+              /^\s*Address\s*=\s*([^#\n]+)/im,
+            )?.[1].trim();
+          if (
+            !Address ||
+            !/^\d+\.\d+\.\d+\.\d+\/32$/.test(Address) ||
+            /^\s*PresharedKey\s*=/im.test(v.Config) ||
+            !v.Config.split("\n").some(
+              (x) =>
+                /^\s*PublicKey\s*=/i.test(x) &&
+                x.split("#")[0].split(/=(.*)/s)[1].trim() === s.Public,
+            )
+          )
+            throw Error(
+              "Нужен профиль с ключом сервера, одним IPv4 /32 и без PSK",
+            );
+          if (
+            !(await ask(
+              "Изменить конфигурацию VPS?",
+              s.Host +
+                " · " +
+                s.Interface +
+                "\n" +
+                Address +
+                "\n" +
+                Label +
+                "\nСохраните резервную копию перед изменением.",
+              "Добавить пир",
+            ))
+          )
+            break;
+          let r = await ssh({ ...s, Label, Address }, "register");
+          if (r) {
+            modal.close();
+            notify("Пир зарегистрирован на VPS");
+          }
+          break;
+        }
+        case "make":
+          if (!s.Public)
+            throw Error(
+              "Сначала нажмите «Проверить SSH» для получения ключа сервера",
+            );
+          await edit(null, {
+            Name: s.Name,
+            Mode: s.Mode,
+            Public: s.Public,
+            Endpoint: endpoint(s),
+          });
+          break;
+        case "list":
+          await subscriptions(i);
+          break;
+        case "sub": {
+          entry = access[i];
+          popup(
+            entry ? "Редактирование подписки" : "Новая подписка",
+            field("Label", "Название", entry?.label) +
+              field(
+                "Devices",
+                "Лимит устройств",
+                entry?.max_devices || 1,
+                "number",
+              ) +
+              field(
+                "Days",
+                entry
+                  ? "Дней с сегодняшнего дня · 0 сохраняет прежний срок"
+                  : "Дней с сегодняшнего дня",
+                entry ? 0 : 30,
+                "number",
+              ) +
+              '<div class="line">' +
+              btn("list:" + serverIndex, "Назад") +
+              btn("apply", "Сохранить на VPS", "primary") +
+              "</div>",
+          );
+          break;
+        }
+        case "show":
+          popup(
+            "Пароль доступа",
+            "<pre>" +
+              esc(access[i].password) +
+              "</pre>" +
+              btn("list:" + serverIndex, "Назад"),
+          );
+          break;
+        case "apply":
+        case "toggle": {
+          let srv = db.servers[serverIndex],
+            x = access[i];
+          if (
+            a === "toggle" &&
+            !(await ask("Изменить доступ?", x.label || "Без названия"))
+          )
+            break;
+          if (a === "toggle")
+            await api(x.is_deactivated ? "activate" : "deactivate", {
+              ...srv,
+              Password: x.password,
+            });
+          else
+            await api(entry ? "update" : "create", {
+              ...srv,
+              Label: val("Label"),
+              Devices: num("Devices"),
+              Days: num("Days"),
+              Password: entry?.password,
+            });
+          modal.close();
+          notify("Изменения отправлены на VPS");
+          await subscriptions(serverIndex);
+          break;
+        }
+      }
+    }
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-a]");
+      if (!b || busy) return;
+      let [a, i] = b.dataset.a.split(":");
+      busy = true;
+      b.disabled = true;
+      $("err").textContent = "";
+      try {
+        await action(
+          a,
+          i == null ? undefined : /^\d+$/.test(i) ? Number(i) : i,
+        );
+      } catch (x) {
+        if (modal.open) $("err").textContent = x.message;
+        else notify(x.message);
+      } finally {
+        busy = false;
+        b.disabled = false;
+      }
+    });
+    async function init() {
+      db = await api("load");
+      st = await api("status");
+      render();
+      setInterval(async () => {
+        if (busy || modal.open) return;
+        try {
+          let x = await api("status");
+          if (JSON.stringify(x) !== JSON.stringify(st)) {
+            st = x;
+            render();
+          }
+        } catch {}
+      }, 3500);
+    }
+    init().catch(
+      (e) => (root.textContent = "Не удалось открыть хранилище. " + e.message),
+    );
+  </script>
+</html>

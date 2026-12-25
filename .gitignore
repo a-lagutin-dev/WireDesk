@@ -1,0 +1,12 @@
+/build/
+__pycache__/
+*.pyc
+*.conf
+*.conf.dpapi
+*.key
+*.pem
+vault
+.env*
+*.exe
+*.dll
+*.log
