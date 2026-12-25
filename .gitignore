@@ -11,3 +11,6 @@ vault
 *.dll
 *.log
 !/dist/WireDesk-Setup-0.2-x64.exe
+/bot/*.token
+/bot/*.json
+/bot/.ssh/

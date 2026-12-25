@@ -1,0 +1,22 @@
+[Unit]
+Description=WireDesk Telegram control panel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wiredeskbot
+Group=wiredeskbot
+StateDirectory=wiredesk-bot
+StateDirectoryMode=0700
+WorkingDirectory=/opt/wiredesk-bot
+ExecStart=/usr/bin/python3 -I -B /opt/wiredesk-bot/bot.py
+Restart=on-failure
+RestartSec=10
+UMask=0077
+PrivateTmp=true
+ProtectControlGroups=true
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

@@ -2,6 +2,12 @@
 
 [Установщик EXE](https://github.com/a-lagutin-dev/WireDesk/raw/main/dist/WireDesk-Setup-0.2-x64.exe) · [ZIP с установщиком и инструкцией](https://github.com/a-lagutin-dev/WireDesk/raw/main/dist/WireDesk-Setup-0.2-x64.zip) · [Видео на русском, 42 с](dist/WireDesk-Quickstart-RU.mp4) · [Краткая инструкция](START.txt)
 
+## Telegram-бот для владельца VPS
+
+[Скачать WireDesk Bot 0.1 Alpha](https://github.com/a-lagutin-dev/WireDesk/raw/main/dist/WireDesk-Bot-0.1.zip) · [Инструкция для Linux](bot/README.md) · [Исходники](bot/)
+
+Отдельная служба Linux показывает нагрузку серверов, управляет устройствами WireGuard и AmneziaWG и подписками qWDTT. Принимает команды только в личном чате от указанного числового Telegram ID. Токен вводится на сервере. Используйте тестовый VPS для первой проверки.
+
 ## Первый запуск
 
 1. Если скачали ZIP, распакуйте его. Запустите WireDesk-Setup-0.2-x64.exe, нажмите «Установить» и откройте WireDesk через «Пуск». Также доступна [портативная версия](dist/WireDesk-0.2-win-x64.zip). Сборка без цифровой подписи. Если политика Windows запрещает запуск, не отключайте защиту.
