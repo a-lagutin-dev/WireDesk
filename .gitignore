@@ -10,3 +10,4 @@ vault
 *.exe
 *.dll
 *.log
+!/dist/WireDesk-Setup-0.2-x64.exe
