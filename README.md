@@ -1,5 +1,7 @@
 # WireDesk 0.2 · персональная альфа для Windows 10 22H2 и Windows 11 x64
 
+[Скачать WireDesk 0.2 для Windows x64](https://github.com/a-lagutin-dev/WireDesk/raw/main/dist/WireDesk-0.2-win-x64.zip)
+
 ## Первый запуск
 
 1. Распакуйте ZIP в собственную папку. Запускайте WireDesk.exe обычным способом. Сборка без цифровой подписи. Если политика Windows запрещает запуск, не отключайте защиту.
